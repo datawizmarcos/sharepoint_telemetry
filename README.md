@@ -1,4 +1,4 @@
-# sharepoint_telemetry
+# Sharepoint SPFx Telemetry Plugin
 SPFx plugin to acquire page visualization data from each user view
 
 ## what can be calculate with data?
