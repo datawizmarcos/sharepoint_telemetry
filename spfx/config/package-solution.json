@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "news-telemetry-client-side-solution",
+    "id": "74de096c-a8f6-4db4-9372-c471d64ef6dc",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "developer": {
+      "name": "Datawiz",
+      "websiteUrl": "https://datawiz.com.br",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.24.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Telemetria de leitura de notícias"
+      },
+      "longDescription": {
+        "default": "Application Customizer que registra visualizações, tempo ativo, scroll, dispositivo, pesquisa, compartilhamento, curtidas e comentários das notícias e envia para a API de telemetria."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "webApiPermissionRequests": [
+      {
+        "resource": "API Telemetria Intranet DEV",
+        "scope": "Telemetry.Write"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/news-telemetry.sppkg"
+  }
+}

@@ -30,9 +30,13 @@ sqlcmd -S "$SERVER" -d "$DB" -G -I -b \
 | `dbo.SocialSnapshots` | 1 leitura de curtidas/comentários | `SnapshotId`; mesmo valor em menos de 60 min é ignorado |
 | `dbo.SearchEvents` | 1 pesquisa | `SearchId` |
 | `dbo.Pages` | 1 página | `PageUniqueId` |
-| `dbo.Users` | 1 usuário (Object ID do Entra) | `UserObjectId` |
+| `dbo.Users` | 1 usuário (Object ID do Entra, com UPN) | `UserObjectId` |
 
 Todas as procedures devolvem uma linha com `Status`: `Inserted`, `Updated`, `Duplicate`, `Throttled`, `Conflict` ou `Ignored`. `Conflict` indica tentativa de alterar a sessão de outro usuário ou de outra página.
+
+O autor da notícia chega do SPFx como UPN (`AuthorUpn`) e é ligado a `dbo.Users` pelo `UserPrincipalName` sincronizado do Graph, em `reporting.vw_News`.
+
+`010_tables.sql` também evolui bancos criados antes: adiciona colunas que faltam e recria o tipo `dbo.UserSyncTableType` quando ele está desatualizado.
 
 ## Segurança
 

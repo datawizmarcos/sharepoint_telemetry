@@ -36,6 +36,13 @@ export const PageMetadataSchema = z.object({
   promotedState: z.number().int().min(0).max(2).optional(),
   contentTypeId: optionalText(512),
   authorObjectId: guid.optional(),
+  authorUpn: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .max(256)
+    .regex(/^[^\s@]+@[^\s@]+$/)
+    .optional(),
   authorName: optionalText(256),
   editorObjectId: guid.optional(),
   bannerImageUrl: optionalText(1000),

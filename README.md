@@ -17,3 +17,15 @@ SPFx plugin to acquire page visualization data from each user view
 - Number of shares per news article
 - Mobile versus desktop access
 - Most searched terms
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [`sql/`](sql/README.md) | Scripts Azure SQL: tabelas, procedures, views `reporting.*`, segurança |
+| [`api/`](api/README.md) | API de telemetria em Azure Functions v4 (Node.js 22 + TypeScript) |
+| [`spfx/`](spfx/README.md) | SPFx 1.24.2 Application Customizer que coleta a telemetria |
+
+Fluxo: SPFx → token Entra (`Telemetry.Write`) → API → Managed Identity → Azure SQL → views `reporting.*` → Power BI ou SQL.
+
+Nenhum tenant ID, client ID ou segredo fica no repositório. Os arquivos de configuração reais (`local.settings.json`, `config/serve.json`) estão no `.gitignore` e têm versões `*.sample.json`.

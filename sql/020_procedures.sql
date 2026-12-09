@@ -47,6 +47,7 @@ CREATE OR ALTER PROCEDURE dbo.usp_UpsertPage
     @ModifiedAtUtc       datetime2(3)     = NULL,
     @AuthorObjectId      uniqueidentifier = NULL,
     @AuthorName          nvarchar(256)    = NULL,
+    @AuthorUpn           nvarchar(256)    = NULL,
     @EditorObjectId      uniqueidentifier = NULL,
     @PromotedState       tinyint          = NULL,
     @ContentTypeId       varchar(512)     = NULL,
@@ -71,6 +72,7 @@ BEGIN
            ModifiedAtUtc       = COALESCE(@ModifiedAtUtc, ModifiedAtUtc),
            AuthorObjectId      = COALESCE(@AuthorObjectId, AuthorObjectId),
            AuthorName          = COALESCE(@AuthorName, AuthorName),
+           AuthorUpn           = COALESCE(LOWER(@AuthorUpn), AuthorUpn),
            EditorObjectId      = COALESCE(@EditorObjectId, EditorObjectId),
            PromotedState       = COALESCE(@PromotedState, PromotedState),
            ContentTypeId       = COALESCE(@ContentTypeId, ContentTypeId),
@@ -84,11 +86,11 @@ BEGIN
     BEGIN
         INSERT INTO dbo.Pages
             (PageUniqueId, TenantId, SiteId, WebId, PageItemId, Title, PageUrl, FirstPublishedAtUtc,
-             CreatedAtUtc, ModifiedAtUtc, AuthorObjectId, AuthorName, EditorObjectId, PromotedState,
+             CreatedAtUtc, ModifiedAtUtc, AuthorObjectId, AuthorName, AuthorUpn, EditorObjectId, PromotedState,
              ContentTypeId, BannerImageUrl, CommentsEnabled, LastSynchronizedAtUtc)
         VALUES
             (@PageUniqueId, @TenantId, @SiteId, @WebId, @PageItemId, @Title, @PageUrl, @FirstPublishedAtUtc,
-             @CreatedAtUtc, @ModifiedAtUtc, @AuthorObjectId, @AuthorName, @EditorObjectId, @PromotedState,
+             @CreatedAtUtc, @ModifiedAtUtc, @AuthorObjectId, @AuthorName, LOWER(@AuthorUpn), @EditorObjectId, @PromotedState,
              @ContentTypeId, @BannerImageUrl, @CommentsEnabled,
              CASE WHEN @FromSync = 1 THEN SYSUTCDATETIME() END);
 
@@ -364,6 +366,7 @@ BEGIN
        ON t.UserObjectId = s.UserObjectId
     WHEN MATCHED THEN
         UPDATE SET DisplayName           = s.DisplayName,
+                   UserPrincipalName     = LOWER(s.UserPrincipalName),
                    Department            = s.Department,
                    OfficeLocation        = s.OfficeLocation,
                    City                  = s.City,
@@ -372,9 +375,9 @@ BEGIN
                    AccountEnabled        = s.AccountEnabled,
                    LastSynchronizedAtUtc = @Now
     WHEN NOT MATCHED BY TARGET THEN
-        INSERT (UserObjectId, TenantId, DisplayName, Department, OfficeLocation, City, CompanyName,
+        INSERT (UserObjectId, TenantId, DisplayName, UserPrincipalName, Department, OfficeLocation, City, CompanyName,
                 EmployeeType, AccountEnabled, LastSynchronizedAtUtc)
-        VALUES (s.UserObjectId, @TenantId, s.DisplayName, s.Department, s.OfficeLocation, s.City, s.CompanyName,
+        VALUES (s.UserObjectId, @TenantId, s.DisplayName, LOWER(s.UserPrincipalName), s.Department, s.OfficeLocation, s.City, s.CompanyName,
                 s.EmployeeType, s.AccountEnabled, @Now)
     OUTPUT $action INTO @Result;
 

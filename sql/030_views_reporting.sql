@@ -33,6 +33,7 @@ CREATE OR ALTER VIEW reporting.vw_Users
 AS
 SELECT u.UserObjectId,
        u.DisplayName,
+       u.UserPrincipalName,
        COALESCE(NULLIF(u.Department, N''), N'(não informado)')     AS Department,
        COALESCE(NULLIF(u.City, N''), N'(não informado)')           AS City,
        COALESCE(NULLIF(u.OfficeLocation, N''), N'(não informado)') AS OfficeLocation,
@@ -58,13 +59,18 @@ SELECT p.PageUniqueId,
        p.FirstPublishedAtUtc,
        CONVERT(datetime2(0), p.FirstPublishedAtUtc AT TIME ZONE 'UTC' AT TIME ZONE 'E. South America Standard Time') AS FirstPublishedAtLocal,
        CONVERT(date, p.FirstPublishedAtUtc AT TIME ZONE 'UTC' AT TIME ZONE 'E. South America Standard Time')          AS PublishedDate,
-       p.AuthorObjectId,
-       COALESCE(au.DisplayName, p.AuthorName) AS AuthorName,
-       au.Department                          AS AuthorDepartment,
+       COALESCE(p.AuthorObjectId, au.UserObjectId) AS AuthorObjectId,
+       p.AuthorUpn,
+       COALESCE(au.DisplayName, p.AuthorName)       AS AuthorName,
+       au.Department                                AS AuthorDepartment,
        p.CommentsEnabled,
        p.IsActive
   FROM dbo.Pages AS p
-  LEFT JOIN dbo.Users AS au ON au.UserObjectId = p.AuthorObjectId
+  OUTER APPLY (SELECT TOP (1) u.UserObjectId, u.DisplayName, u.Department
+                 FROM dbo.Users AS u
+                WHERE u.UserObjectId = p.AuthorObjectId
+                   OR (p.AuthorObjectId IS NULL AND u.UserPrincipalName = p.AuthorUpn)
+                ORDER BY CASE WHEN u.UserObjectId = p.AuthorObjectId THEN 0 ELSE 1 END) AS au
  WHERE p.PromotedState = 2;
 GO
 

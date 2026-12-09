@@ -40,6 +40,7 @@ export async function upsertPage(e: PageViewEvent, who: CallerIdentity): Promise
     r.input('ModifiedAtUtc', sql.DateTime2(3), toDate(m.modifiedAtUtc) ?? null);
     r.input('AuthorObjectId', sql.UniqueIdentifier, m.authorObjectId ?? null);
     r.input('AuthorName', sql.NVarChar(256), m.authorName ?? null);
+    r.input('AuthorUpn', sql.NVarChar(256), m.authorUpn ?? null);
     r.input('EditorObjectId', sql.UniqueIdentifier, m.editorObjectId ?? null);
     r.input('PromotedState', sql.TinyInt, m.promotedState ?? null);
     r.input('ContentTypeId', sql.VarChar(512), m.contentTypeId ?? null);
@@ -133,6 +134,7 @@ export async function insertSocialSnapshot(
 export interface SyncUser {
   id: string;
   displayName?: string | null;
+  userPrincipalName?: string | null;
   department?: string | null;
   officeLocation?: string | null;
   city?: string | null;
@@ -148,6 +150,7 @@ export async function mergeUsers(
   const table = new sql.Table('dbo.UserSyncTableType');
   table.columns.add('UserObjectId', sql.UniqueIdentifier, { nullable: false, primary: true });
   table.columns.add('DisplayName', sql.NVarChar(256), { nullable: true });
+  table.columns.add('UserPrincipalName', sql.NVarChar(256), { nullable: true });
   table.columns.add('Department', sql.NVarChar(256), { nullable: true });
   table.columns.add('OfficeLocation', sql.NVarChar(256), { nullable: true });
   table.columns.add('City', sql.NVarChar(128), { nullable: true });
@@ -160,6 +163,7 @@ export async function mergeUsers(
     table.rows.add(
       u.id,
       cut(u.displayName, 256),
+      cut(u.userPrincipalName?.toLowerCase(), 256),
       cut(u.department, 256),
       cut(u.officeLocation, 256),
       cut(u.city, 128),

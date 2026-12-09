@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://<tenant>.sharepoint.com/sites/intranet-dev/SitePages/<noticia>.aspx",
+      "customActions": {
+        "76e7506a-8342-4dc5-8d1c-b9a04fe28054": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "apiBaseUrl": "https://<function-app>.azurewebsites.net",
+            "apiResource": "api://<client-id>",
+            "trackOnlyNews": true,
+            "checkpointIntervalSeconds": 45,
+            "idleTimeoutSeconds": 30,
+            "debug": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "news-telemetry-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/newsTelemetry/NewsTelemetryApplicationCustomizer.js",
+          "manifest": "./src/extensions/newsTelemetry/NewsTelemetryApplicationCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {}
+}

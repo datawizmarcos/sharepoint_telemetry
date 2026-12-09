@@ -3,7 +3,7 @@ import type { GraphConfig } from '../config';
 import type { SyncUser } from '../data/repository';
 
 const GRAPH = 'https://graph.microsoft.com/v1.0';
-const SELECT = 'id,displayName,department,officeLocation,city,companyName,employeeType,accountEnabled,userType';
+const SELECT = 'id,displayName,userPrincipalName,department,officeLocation,city,companyName,employeeType,accountEnabled,userType';
 
 /**
  * Em Azure: Managed Identity com app role User.Read.All (sem secret).

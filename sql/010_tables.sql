@@ -25,6 +25,7 @@ BEGIN
         UserObjectId          uniqueidentifier NOT NULL,
         TenantId              uniqueidentifier NOT NULL,
         DisplayName           nvarchar(256)    NULL,
+        UserPrincipalName     nvarchar(256)    NULL,
         Department            nvarchar(256)    NULL,
         OfficeLocation        nvarchar(256)    NULL,
         City                  nvarchar(128)    NULL,
@@ -36,6 +37,14 @@ BEGIN
         CONSTRAINT PK_Users PRIMARY KEY CLUSTERED (UserObjectId)
     );
 END
+GO
+
+-- Evolução de esquema (bancos criados antes da coluna existir)
+IF COL_LENGTH(N'dbo.Users', N'UserPrincipalName') IS NULL
+    ALTER TABLE dbo.Users ADD UserPrincipalName nvarchar(256) NULL;
+GO
+IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_Users_Upn' AND object_id = OBJECT_ID(N'dbo.Users'))
+    CREATE INDEX IX_Users_Upn ON dbo.Users (UserPrincipalName) WHERE UserPrincipalName IS NOT NULL;
 GO
 
 /* ---------------------------------------------------------------------------
@@ -58,6 +67,7 @@ BEGIN
         ModifiedAtUtc         datetime2(3)     NULL,
         AuthorObjectId        uniqueidentifier NULL,
         AuthorName            nvarchar(256)    NULL,
+        AuthorUpn             nvarchar(256)    NULL,   -- vindo do SPFx; ligado a Users por UPN
         EditorObjectId        uniqueidentifier NULL,
         PromotedState         tinyint          NULL,   -- 2 = notícia publicada
         ContentTypeId         varchar(512)     NULL,
@@ -71,6 +81,10 @@ BEGIN
 
     CREATE INDEX IX_Pages_Published ON dbo.Pages (PromotedState, FirstPublishedAtUtc) INCLUDE (AuthorObjectId, SiteId);
 END
+GO
+
+IF COL_LENGTH(N'dbo.Pages', N'AuthorUpn') IS NULL
+    ALTER TABLE dbo.Pages ADD AuthorUpn nvarchar(256) NULL;
 GO
 
 /* ---------------------------------------------------------------------------
@@ -204,12 +218,24 @@ GO
 /* ---------------------------------------------------------------------------
    dbo.UserSyncTableType: parâmetro tabela para a sincronização em lote.
 --------------------------------------------------------------------------- */
+-- Tipo sem UserPrincipalName (versão anterior): recria. Tipos não aceitam ALTER.
+IF TYPE_ID(N'dbo.UserSyncTableType') IS NOT NULL
+   AND NOT EXISTS (SELECT 1 FROM sys.table_types tt
+                   JOIN sys.columns c ON c.object_id = tt.type_table_object_id
+                  WHERE tt.name = N'UserSyncTableType' AND c.name = N'UserPrincipalName')
+BEGIN
+    IF OBJECT_ID(N'dbo.usp_MergeUsers', N'P') IS NOT NULL DROP PROCEDURE dbo.usp_MergeUsers;
+    DROP TYPE dbo.UserSyncTableType;
+END
+GO
+
 IF TYPE_ID(N'dbo.UserSyncTableType') IS NULL
 BEGIN
     CREATE TYPE dbo.UserSyncTableType AS TABLE
     (
         UserObjectId   uniqueidentifier NOT NULL PRIMARY KEY,
         DisplayName    nvarchar(256)    NULL,
+        UserPrincipalName nvarchar(256) NULL,
         Department     nvarchar(256)    NULL,
         OfficeLocation nvarchar(256)    NULL,
         City           nvarchar(128)    NULL,
