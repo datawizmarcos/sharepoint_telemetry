@@ -63,7 +63,8 @@ npm run build        # testes (Jest) + pacote em sharepoint/solution/news-teleme
 
 1. Envie `news-telemetry.sppkg` ao App Catalog do tenant e clique em **Enable app**, sem marcar "Add to all sites". A solução não tem features, então nada é ativado sozinho.
 2. Aprove o pedido de API em **API access**.
-3. Ative a extensão **somente no site da intranet**, com as propriedades daquele ambiente:
+3. **Instale o app no site da intranet** (Conteúdo do site > Novo > Aplicativo, ou `m365 spo app install --id <app-id> --siteUrl <site>`). Sem "Add to all sites", o site só enxerga o código da extensão depois dessa instalação: a custom action do passo 4 existe, mas nada carrega e nenhum erro aparece no console.
+4. Ative a extensão **somente no site da intranet**, com as propriedades daquele ambiente:
 
 ```bash
 m365 login
@@ -76,6 +77,8 @@ m365 spo applicationcustomizer add \
 ```
 
 Com PnP PowerShell, o equivalente é `Add-PnPApplicationCustomizer -Title NewsTelemetry -ClientSideComponentId 76e7506a-8342-4dc5-8d1c-b9a04fe28054 -ClientSideComponentProperties '<json>' -Scope Site`.
+
+Para conferir, abra uma notícia com `debug: true` nas propriedades: o console mostra `[NewsTelemetry] Sessão iniciada para ...`. A extensão só registra páginas publicadas como notícia (`PromotedState = 2`).
 
 ## Pontos a validar no tenant
 

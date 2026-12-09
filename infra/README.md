@@ -75,4 +75,6 @@ Use o `functionAppUrl` como `apiBaseUrl` na ativação da extensão (ver [`spfx/
 
 - A regra `AllowAllWindowsAzureIps` libera o SQL para serviços do Azure, porque a Function Flex sem VNet não tem IP fixo. Para fechar mais, use VNet integration + Private Endpoint, fora do escopo atual.
 - A oferta gratuita do Azure SQL vale para um banco por assinatura. Se já estiver em uso, faça o deploy com `sqlUseFreeLimit = false`.
-- O arquivo ainda não foi compilado com `az bicep build` neste ambiente. Rode `az bicep build -f main.bicep` antes do primeiro deploy.
+- Validado no DEV (Brazil South): `az bicep build` compila com um aviso BCP334 inofensivo e o deploy cria tudo, com o SQL na oferta gratuita.
+- Sem `local.settings.json`, o publish precisa do flag de linguagem: `func azure functionapp publish <functionAppName> --typescript`.
+- O banco serverless pausa após 1 h sem uso; a primeira conexão falha com "not currently available" e funciona ao repetir após uns 20 a 60 s.
