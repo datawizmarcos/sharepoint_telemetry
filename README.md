@@ -25,6 +25,7 @@ SPFx plugin to acquire page visualization data from each user view
 | [`sql/`](sql/README.md) | Scripts Azure SQL: tabelas, procedures, views `reporting.*`, segurança |
 | [`api/`](api/README.md) | API de telemetria em Azure Functions v4 (Node.js 22 + TypeScript) |
 | [`spfx/`](spfx/README.md) | SPFx 1.24.2 Application Customizer que coleta a telemetria |
+| [`infra/`](infra/README.md) | Bicep: Function App Flex Consumption, Storage, App Insights, Azure SQL |
 
 Fluxo: SPFx → token Entra (`Telemetry.Write`) → API → Managed Identity → Azure SQL → views `reporting.*` → Power BI ou SQL.
 

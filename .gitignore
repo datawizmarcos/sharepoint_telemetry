@@ -26,3 +26,7 @@ obj/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Parâmetros reais de infraestrutura
+infra/*.bicepparam
+!infra/main.sample.bicepparam
