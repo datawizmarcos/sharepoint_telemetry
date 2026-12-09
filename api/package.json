@@ -1,0 +1,34 @@
+{
+  "name": "telemetria-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API de telemetria de notícias SharePoint (Azure Functions v4, Node.js 22)",
+  "main": "dist/src/functions/*.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "rimraf dist",
+    "prestart": "npm run build",
+    "start": "func start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.17.1",
+    "@azure/identity": "^4.14.1",
+    "jose": "^6.3.1",
+    "mssql": "^12.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/mssql": "^12.3.2",
+    "@types/node": "^22.20.7",
+    "rimraf": "^6.0.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

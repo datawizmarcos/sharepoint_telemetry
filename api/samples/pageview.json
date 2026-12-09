@@ -1,0 +1,26 @@
+{
+  "payloadVersion": 1,
+  "events": [
+    {
+      "eventId": "0b8f2c1e-6a43-4f7e-9d0a-2f3b5c6d7e80",
+      "eventType": "PageView",
+      "occurredAtUtc": "2026-12-09T12:00:00.000Z",
+      "sessionId": "5d6e7f80-1a2b-4c3d-8e9f-0a1b2c3d4e5f",
+      "page": {
+        "siteId": "00000000-0000-4000-8000-000000000001",
+        "webId": "00000000-0000-4000-8000-000000000002",
+        "pageUniqueId": "00000000-0000-4000-8000-000000000003",
+        "pageItemId": 12,
+        "pageUrl": "/sites/intranet-dev/SitePages/noticia-exemplo.aspx",
+        "pageTitle": "Notícia de exemplo"
+      },
+      "metadata": {
+        "promotedState": 2,
+        "firstPublishedAtUtc": "2026-12-08T10:00:00.000Z",
+        "authorName": "Autor Exemplo"
+      },
+      "device": { "deviceType": "Desktop", "screenWidth": 1920 },
+      "referrer": "https://contoso.sharepoint.com/sites/intranet-dev"
+    }
+  ]
+}
