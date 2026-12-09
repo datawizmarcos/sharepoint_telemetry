@@ -1,0 +1,28 @@
+# Segredos e configuração local (nunca versionar)
+local.settings.json
+.env
+.env.*
+!.env.sample
+**/config/serve.json
+
+# Node / build
+node_modules/
+dist/
+lib/
+temp/
+release/
+sharepoint/solution/
+*.sppkg
+.heft/
+
+# Azure Functions
+.azurefunctions/
+bin/
+obj/
+
+# Editores / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
